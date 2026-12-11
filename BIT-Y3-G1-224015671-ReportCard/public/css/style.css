@@ -1,0 +1,95 @@
+/* School Report Card System - plain CSS3, mobile first, no framework */
+:root {
+  --primary: #1e40af; --primary-dark: #1e3a8a; --bg: #f1f4f9; --card: #ffffff;
+  --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --danger: #b91c1c; --ok: #166534;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+a { color: var(--primary); }
+h1, h2, h3 { line-height: 1.25; }
+
+/* ---------- Navigation ---------- */
+.nav { background: var(--primary-dark); color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 10px 16px; gap: 8px; }
+.nav a, .nav .link-button { color: #fff; text-decoration: none; }
+.brand { font-weight: 700; font-size: 1.1rem; }
+.links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.who { opacity: .85; font-size: .9rem; }
+.logout-form { margin: 0; }
+.link-button { background: none; border: 0; cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
+.nav-toggle { display: none; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); border-radius: 6px; font-size: 1.3rem; padding: 2px 10px; cursor: pointer; }
+
+/* ---------- Layout ---------- */
+.container { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+.card { background: var(--card); padding: 18px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 18px; }
+.narrow { max-width: 420px; margin: 30px auto; }
+.center { text-align: center; }
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hint { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+.foot { text-align: center; color: var(--muted); padding: 22px 10px; font-size: .9rem; }
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: 14px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; background: #fff; }
+input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 3px solid #93c5fd; outline-offset: 1px; }
+input.invalid, select.invalid { border-color: var(--danger); background: #fff5f5; }
+.field-error { display: block; color: var(--danger); min-height: 1.1em; font-size: .88rem; margin-top: 3px; }
+form.inline, .inline { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+form.inline input, form.inline select, .inline > input { flex: 1; min-width: 160px; width: auto; }
+.inline-form { margin: 0; }
+.grade-preview { margin-left: 8px; font-weight: 700; color: var(--primary); }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-block; background: var(--primary); color: #fff; border: 0; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 1rem; text-decoration: none; }
+.btn:hover { background: var(--primary-dark); }
+.btn.alt { background: #dbeafe; color: var(--primary-dark); }
+.btn.small { padding: 5px 12px; font-size: .9rem; }
+.btn.danger { background: var(--danger); }
+.actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.actions form { margin: 0; }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; margin-bottom: 18px; background: var(--card); border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: #dbeafe; }
+
+/* ---------- Messages, badges, stats ---------- */
+.flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
+.flash.error { background: #fee2e2; color: #991b1b; }
+.flash.success { background: #dcfce7; color: var(--ok); }
+.badge { background: #e0e7ff; color: var(--primary-dark); padding: 2px 10px; border-radius: 12px; font-size: .85rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.stat { background: var(--card); padding: 16px; border-radius: 10px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.stat b { display: block; font-size: 2rem; color: var(--primary); }
+.danger-zone { border: 2px solid #fecaca; }
+.g { font-weight: 700; padding: 2px 10px; border-radius: 12px; background: #e5e7eb; }
+.g-A { background: #bbf7d0; } .g-B { background: #d9f99d; } .g-C { background: #fef08a; } .g-D { background: #fed7aa; } .g-E, .g-F { background: #fecaca; }
+
+/* ---------- Report card ---------- */
+.report { background: #fff; padding: 22px; border: 2px solid var(--primary-dark); border-radius: 10px; margin-bottom: 20px; }
+.report-head { text-align: center; border-bottom: 2px solid var(--primary-dark); margin-bottom: 14px; }
+.report-head h1 { margin: 0; color: var(--primary-dark); font-size: 1.6rem; }
+.info, .summary { display: flex; gap: 8px 24px; flex-wrap: wrap; margin: 12px 0; }
+.summary { background: #eff6ff; padding: 12px 16px; border-radius: 8px; }
+.report .table-wrap { box-shadow: none; }
+
+/* ---------- Responsive: tablets and phones ---------- */
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .links { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 8px; }
+  .links.open { display: flex; }
+  .container { margin-top: 12px; }
+  form.inline, .inline { flex-direction: column; align-items: stretch; }
+  form.inline input, form.inline select, .inline > input { width: 100%; }
+  .page-head .btn { width: 100%; text-align: center; }
+  .report { padding: 14px; }
+}
+
+/* ---------- Printing: only the report card ---------- */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .container { margin: 0; max-width: 100%; }
+  .report { border: 1px solid #000; }
+}
